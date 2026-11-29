@@ -237,27 +237,6 @@
 
     </div>
 
-    <!-- Early Access CTA -->
-    <div class="bg-slate-900 rounded-xl shadow-sm p-6 md:p-8">
-      <div class="md:flex md:items-center md:justify-between md:gap-8">
-        <div class="mb-4 md:mb-0">
-          <h2 class="text-white text-lg font-bold">Want an agent like this watching your fares?</h2>
-          <p class="text-slate-400 text-sm mt-1">
-            Get early access — bring your own routes, thresholds, and eCredits. The agent does the rest.
-          </p>
-        </div>
-        <form id="lead-form" class="flex gap-2 md:min-w-[380px]">
-          <input id="lead-email" type="email" required placeholder="you@example.com"
-            class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500" />
-          <button type="submit" id="lead-btn"
-            class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap">
-            Get Early Access
-          </button>
-        </form>
-      </div>
-      <p id="lead-msg" class="hidden mt-3 text-sm"></p>
-    </div>
-
   </div><!-- /container -->
 
   <script>
@@ -1071,35 +1050,6 @@
 
       document.getElementById('scan-btn').addEventListener('click', triggerScan);
       document.getElementById('route-select').addEventListener('change', loadPriceData);
-
-      document.getElementById('lead-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = document.getElementById('lead-btn');
-        const msg = document.getElementById('lead-msg');
-        const email = document.getElementById('lead-email').value.trim();
-        btn.disabled = true;
-        btn.textContent = 'Submitting…';
-        msg.classList.add('hidden');
-        try {
-          const r = await fetch('/api/lead', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email }),
-          });
-          if (!r.ok) {
-            const err = await r.json().catch(() => ({}));
-            throw new Error(err.detail || 'Something went wrong');
-          }
-          document.getElementById('lead-form').classList.add('hidden');
-          msg.textContent = "You're on the list — we'll be in touch.";
-          msg.className = 'mt-3 text-sm text-emerald-400';
-        } catch (err) {
-          msg.textContent = err.message + '. Please try again.';
-          msg.className = 'mt-3 text-sm text-red-400';
-          btn.disabled = false;
-          btn.textContent = 'Get Early Access';
-        }
-      });
 
       await Promise.all([loadConfig(), loadStats()]);
       switchTab('overview');
