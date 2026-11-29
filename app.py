@@ -56,32 +56,6 @@ def snapshot():
 
 
 # ---------------------------------------------------------------------------
-# Lead capture — works on Vercel and locally (no SQLite dependency)
-# ---------------------------------------------------------------------------
-
-from fastapi import HTTPException as _HTTPException
-from pydantic import BaseModel as _BaseModel
-
-import leads
-
-
-class _LeadRequest(_BaseModel):
-    email: str
-    note: str = ""
-
-
-@app.post("/api/lead")
-def lead(req: _LeadRequest):
-    if not leads.is_valid_email(req.email.strip().lower()):
-        raise _HTTPException(status_code=400, detail="Invalid email address")
-    try:
-        leads.send_lead(req.email.strip().lower(), req.note.strip())
-    except Exception:
-        raise _HTTPException(status_code=500, detail="Failed to submit. Please try again.")
-    return {"ok": True}
-
-
-# ---------------------------------------------------------------------------
 # Live API — only registered when not on Vercel (requires local SQLite)
 # ---------------------------------------------------------------------------
 
