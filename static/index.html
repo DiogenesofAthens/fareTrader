@@ -347,12 +347,20 @@
     // ── Snapshot fallback ─────────────────────────────────────────────────
     // When the live API is unreachable (Vercel), prefer the real scan
     // snapshot committed by the GitHub Actions agent over canned demo data.
+    // The /api/* routes are only registered when app.py runs locally, so on
+    // the Vercel deployment go straight to the snapshot instead of 404ing.
+    const API_AVAILABLE = !location.hostname.endsWith('.vercel.app');
     let SNAPSHOT = null;
-    let snapshotTried = false;
+    let snapshotPromise = null;
 
-    async function loadSnapshot() {
-      if (snapshotTried) return SNAPSHOT;
-      snapshotTried = true;
+    // Memoized: concurrent callers share one fetch. Before, a second caller
+    // arriving mid-fetch got null and fell through to demo data.
+    function loadSnapshot() {
+      if (!snapshotPromise) snapshotPromise = fetchSnapshot();
+      return snapshotPromise;
+    }
+
+    async function fetchSnapshot() {
       try {
         const r = await fetch('/data.json');
         if (r.ok) {
@@ -406,21 +414,22 @@
     // ── Helpers ───────────────────────────────────────────────────────────
     const api = {
       get: async (url) => {
-        try {
-          const r = await fetch(url);
-          if (!r.ok) throw new Error(r.statusText);
-          return await r.json();
-        } catch (err) {
-          // Backend unreachable — try the committed scan snapshot first
-          const snap = await loadSnapshot();
-          if (snap) return _snapshotGet(url, snap);
-          // No snapshot either — activate demo mode
-          if (!DEMO.active) {
-            DEMO.active = true;
-            showDemoBanner();
-          }
-          return _demoGet(url);
+        if (API_AVAILABLE) {
+          try {
+            const r = await fetch(url);
+            if (!r.ok) throw new Error(r.statusText);
+            return await r.json();
+          } catch { /* backend unreachable, fall back below */ }
         }
+        // Try the committed scan snapshot first
+        const snap = await loadSnapshot();
+        if (snap) return _snapshotGet(url, snap);
+        // No snapshot either — activate demo mode
+        if (!DEMO.active) {
+          DEMO.active = true;
+          showDemoBanner();
+        }
+        return _demoGet(url);
       },
       post: (url) => fetch(url, { method: 'POST' }).then(r => r.json()),
     };
