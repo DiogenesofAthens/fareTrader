@@ -110,7 +110,7 @@
           <div class="flex flex-col gap-4">
             <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Scan Control</h2>
             <button id="scan-btn"
-              class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+              class="hidden w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
               Run Scan
             </button>
             <p id="scan-mode-note" class="text-xs text-slate-400 text-center -mt-2"></p>
@@ -595,6 +595,9 @@
       if (!s) return;
       const btn = document.getElementById('scan-btn');
       const note = document.getElementById('scan-mode-note');
+      // Hidden in the markup: the deployed dashboard is static (no /api/scan), so only a local backend can start a scan.
+      if (!API_AVAILABLE) return;
+      btn.classList.remove('hidden');
       const running = s.scan_running || state.scanPoll;
       btn.disabled = !!running;
       btn.textContent = running ? 'Scanning…' : (s.dry_run_mode ? 'Run Dry-Run Scan' : 'Run Live Scan');
