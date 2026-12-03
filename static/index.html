@@ -119,7 +119,10 @@
 
             <div class="text-xs text-slate-400 space-y-1">
               <p>Last scan: <span id="last-scan-time" class="text-slate-600">Awaiting first scheduled scan</span></p>
-              <p>Auto-scan interval: <span id="scan-interval" class="text-slate-600">—</span> min</p>
+              <!-- Filled by renderCadence(): the local scheduler's interval when the
+                   live API answers, the GitHub Actions schedule otherwise. -->
+              <p id="scan-schedule">Scan schedule: <span class="text-slate-600">—</span></p>
+              <p id="scan-cadence" class="hidden"></p>
               <p>eCredit buffer: <span id="ecredit-buffer" class="text-slate-600">—</span></p>
             </div>
           </div>
@@ -156,7 +159,7 @@
               </tr>
             </thead>
             <tbody id="bookings-body">
-              <tr><td colspan="10" class="py-12 text-center text-slate-400">Scanner runs every 6 hours via GitHub Actions — awaiting booking history.</td></tr>
+              <tr><td colspan="10" class="py-12 text-center text-slate-400">Loading bookings.</td></tr>
             </tbody>
           </table>
         </div>
@@ -178,7 +181,7 @@
         <div class="relative mb-6" style="min-height:220px">
           <canvas id="price-chart"></canvas>
           <div id="price-empty" class="hidden absolute inset-0 flex items-center justify-center text-slate-400 text-sm">
-            Scanner runs every 6 hours via GitHub Actions — awaiting fare history for this route.
+            No fares recorded for this route yet.
           </div>
         </div>
 
@@ -229,7 +232,7 @@
               </tr>
             </thead>
             <tbody id="scan-log-body">
-              <tr><td colspan="7" class="py-12 text-center text-slate-400">Scanner runs every 6 hours via GitHub Actions — awaiting scan history.</td></tr>
+              <tr><td colspan="7" class="py-12 text-center text-slate-400">Loading scan history.</td></tr>
             </tbody>
           </table>
         </div>
@@ -342,7 +345,16 @@
       trendChart: null,
       latestPrices: {},
       scanPoll: null,
+      // Where the last api.get answer came from: 'api' (local backend),
+      // 'snapshot' (static/data.json from the GitHub Actions scan) or 'demo'.
+      source: null,
+      recentScans: [],   // scan log rows behind the headline cards
+      recentPrices: [],  // price rows behind the best-fare card
     };
+
+    // The fare-scan workflow's cron (.github/workflows/fare-scan.yml).
+    // Keep in step with it; the snapshot doesn't carry the schedule.
+    const CI_SCHEDULE_HOURS = 6;
 
     // ── Snapshot fallback ─────────────────────────────────────────────────
     // When the live API is unreachable (Vercel), prefer the real scan
@@ -384,7 +396,7 @@
       const banner = document.createElement('div');
       banner.id = 'snapshot-banner';
       banner.className = 'w-full bg-blue-50 border-b border-blue-200 px-4 py-2 text-xs text-blue-800 text-center';
-      banner.innerHTML = `📡 <strong>Live snapshot</strong> — real scan data from the autonomous agent, updated ${when}.`;
+      banner.innerHTML = `📡 <strong>Scan snapshot</strong>: real Delta fares the agent collected from Google Flights, updated ${when}.`;
       document.querySelector('header').insertAdjacentElement('afterend', banner);
     }
 
@@ -418,17 +430,23 @@
           try {
             const r = await fetch(url);
             if (!r.ok) throw new Error(r.statusText);
-            return await r.json();
+            const body = await r.json();
+            state.source = 'api';
+            return body;
           } catch { /* backend unreachable, fall back below */ }
         }
         // Try the committed scan snapshot first
         const snap = await loadSnapshot();
-        if (snap) return _snapshotGet(url, snap);
+        if (snap) {
+          state.source = 'snapshot';
+          return _snapshotGet(url, snap);
+        }
         // No snapshot either — activate demo mode
         if (!DEMO.active) {
           DEMO.active = true;
           showDemoBanner();
         }
+        state.source = 'demo';
         return _demoGet(url);
       },
       post: (url) => fetch(url, { method: 'POST' }).then(r => r.json()),
@@ -473,9 +491,88 @@
     // ── Stats ─────────────────────────────────────────────────────────────
     async function loadStats() {
       try {
-        state.stats = await api.get('/api/stats');
+        const [stats, scans, prices] = await Promise.all([
+          api.get('/api/stats'),
+          api.get('/api/scan-log'),
+          api.get('/api/price-history?limit=500'),
+        ]);
+        state.stats = stats;
+        state.recentScans = Array.isArray(scans) ? scans : [];
+        state.recentPrices = Array.isArray(prices) ? prices : [];
         renderStats();
       } catch (e) { console.error('stats:', e); }
+    }
+
+    // Mean gap between the scans in the log, in hours; null below two scans.
+    function meanScanGapHours(scans) {
+      const times = (scans || [])
+        .map(r => Date.parse(r.started_at + 'Z'))
+        .filter(Number.isFinite)
+        .sort((a, b) => a - b);
+      if (times.length < 2) return null;
+      return (times[times.length - 1] - times[0]) / (times.length - 1) / 3600000;
+    }
+
+    function fmtHours(h) {
+      if (h >= 1.5) return `${Math.round(h)} hours`;
+      const m = Math.round(h * 60);
+      return `${m} minute${m === 1 ? '' : 's'}`;
+    }
+
+    // Cadence copy has to match where the data came from. The local backend
+    // reports its scheduler's interval. The snapshot comes from a GitHub
+    // Actions cron that GitHub starts late and skips under load (Nov 2026:
+    // about two runs a day on a 6-hour schedule), so state the schedule and
+    // the cadence the scan log shows, never the local interval.
+    function scheduleSentence() {
+      if (state.source === 'api') {
+        const n = state.stats?.scan_interval_minutes;
+        return n ? `The local scheduler scans every ${n} minutes.` : '';
+      }
+      return `Scans are scheduled every ${CI_SCHEDULE_HOURS} hours on GitHub Actions, which starts scheduled runs late and skips some.`;
+    }
+
+    function renderCadence() {
+      const s = state.stats;
+      const schedule = document.getElementById('scan-schedule');
+      const cadence = document.getElementById('scan-cadence');
+      if (state.source === 'api') {
+        schedule.innerHTML = `Auto-scan interval: <span class="text-slate-600">${s.scan_interval_minutes}</span> min`;
+        cadence.classList.add('hidden');
+        return;
+      }
+      schedule.innerHTML = `Scan schedule: <span class="text-slate-600">every ${CI_SCHEDULE_HOURS} hours on GitHub Actions</span>`;
+      // Demo rows are canned, so only the snapshot's log has a real cadence.
+      const gap = state.source === 'snapshot' ? meanScanGapHours(state.recentScans) : null;
+      if (gap === null) { cadence.classList.add('hidden'); return; }
+      cadence.innerHTML = `Last ${state.recentScans.length} scans: <span class="text-slate-600">one every ${fmtHours(gap)} on average</span>. GitHub starts scheduled runs late and skips some.`;
+      cadence.classList.remove('hidden');
+    }
+
+    // The latest scan's fare furthest under its route's threshold (or, if
+    // none is under, the closest above it). Compared as a share of the
+    // threshold, since thresholds differ by route.
+    function bestFareVsThreshold(prices, lastScan, routes) {
+      if (!lastScan || !lastScan.started_at || !routes || !routes.length) return null;
+      const caps = {};
+      routes.forEach(r => { caps[`${r.origin}|${r.destination}|${r.cabin}`] = r.max_price; });
+      let best = null;
+      (prices || []).forEach(p => {
+        if (!p.scanned_at || p.scanned_at < lastScan.started_at) return;
+        const cap = caps[`${p.origin}|${p.destination}|${p.cabin}`];
+        if (!cap) return;
+        const ratio = p.price_usd / cap;
+        if (!best || ratio < best.ratio) best = { ...p, cap, ratio };
+      });
+      return best;
+    }
+
+    function bestFareNote(b) {
+      const diff = Math.round(b.cap - b.price_usd);
+      const vs = diff > 0 ? `${fmt.money(diff)} under ${fmt.money(b.cap)}`
+               : diff < 0 ? `${fmt.money(-diff)} over ${fmt.money(b.cap)}`
+               : `at ${fmt.money(b.cap)}`;
+      return `${b.origin} → ${b.destination}, ${vs}`;
     }
 
     function renderStats() {
@@ -497,14 +594,44 @@
       ind.classList.toggle('hidden', !s.scan_running);
       ind.classList.toggle('flex', s.scan_running);
 
-      // Cards
+      // Cards. Dry-run scans never hold a seat (and the CI scan has no Delta
+      // login), so held bookings and savings would always read zero there;
+      // show what the scans did instead.
+      //
+      // The last two cards sum the Dates and Triggers columns of the same
+      // scan log rows (the Scan Log tab), so the second is a subset of the
+      // first. The old lifetime pair wasn't: total_triggers sums every
+      // scan_log row since Jul 2026, including ~26,300 triggers from the
+      // wrong-cabin and wrong-airline scrapes before Oct 13 whose price rows
+      // the quarantine purged, while total_price_points counts only the
+      // price rows still stored, so triggers outnumbered data points.
+      const recent = state.recentScans;
+      const lookups = recent.reduce((n, r) => n + (r.dates_checked || 0), 0);
+      const hits = recent.reduce((n, r) => n + (r.trigger_count || 0), 0);
+      const span = recent.length ? `last ${recent.length} scan${recent.length === 1 ? '' : 's'}` : '';
+
       const cards = [
-        { label: 'Routes Monitored',  value: s.routes_monitored,              accent: 'blue'   },
-        { label: 'Held Bookings',      value: s.held_bookings,                 accent: 'emerald'},
-        { label: 'Savings Captured',   value: fmt.money(s.savings_captured_usd || 0), accent: 'green' },
-        { label: 'Price Data Points',  value: s.total_price_points.toLocaleString(), accent: 'violet' },
-        { label: 'Price Triggers',     value: s.total_triggers.toLocaleString(),     accent: 'orange' },
+        { label: 'Routes Monitored', value: s.routes_monitored, accent: 'blue' },
       ];
+      if (s.dry_run_mode) {
+        const best = bestFareVsThreshold(state.recentPrices, s.last_scan, state.config?.routes);
+        cards.push(
+          { label: 'Scans Run', note: 'all time', value: s.total_scans != null ? s.total_scans.toLocaleString() : '—', accent: 'emerald' },
+          // Thresholds come from the config, which may land after the stats.
+          { label: 'Best Fare vs Threshold',
+            note: best ? bestFareNote(best) : (state.config && s.last_scan ? 'no fares in the latest scan' : ''),
+            value: best ? fmt.money(best.price_usd) : '—', accent: 'green' },
+        );
+      } else {
+        cards.push(
+          { label: 'Held Bookings',    value: s.held_bookings, accent: 'emerald' },
+          { label: 'Savings Captured', value: fmt.money(s.savings_captured_usd || 0), accent: 'green' },
+        );
+      }
+      cards.push(
+        { label: 'Fare Lookups',           note: span, value: lookups.toLocaleString(), accent: 'violet' },
+        { label: 'Fares Within Threshold', note: span, value: hits.toLocaleString(),    accent: 'orange' },
+      );
       const accents = {
         blue:    'border-blue-500',
         emerald: 'border-emerald-500',
@@ -516,6 +643,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 border-l-4 ${accents[c.accent]} p-4">
           <p class="text-2xl font-bold text-slate-800">${c.value}</p>
           <p class="text-xs text-slate-500 mt-0.5">${c.label}</p>
+          ${c.note ? `<p class="text-xs text-slate-400">${c.note}</p>` : ''}
         </div>
       `).join('');
 
@@ -532,7 +660,7 @@
       const lastScan = s.last_scan;
       document.getElementById('last-scan-time').textContent =
         lastScan ? fmt.datetime(lastScan.started_at) : 'Awaiting first scheduled scan';
-      document.getElementById('scan-interval').textContent = s.scan_interval_minutes;
+      renderCadence();
 
       renderScanBtn();
     }
@@ -543,6 +671,8 @@
         state.config = await api.get('/api/config');
         renderRouteConfig();
         populateRouteSelect();
+        // The best-fare card needs route thresholds; stats may have landed first.
+        if (state.stats) renderStats();
 
         const buf = document.getElementById('ecredit-buffer');
         if (buf) buf.textContent = fmt.money(state.config.min_ecredit_buffer_usd) + ' reserve';
@@ -753,7 +883,10 @@
       const tbody = document.getElementById('bookings-body');
       const rows = state.bookings;
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-12 text-center text-slate-400">No bookings yet — qualifying fares appear here after a scheduled scan.</td></tr>`;
+        const msg = state.stats?.dry_run_mode
+          ? 'No bookings. In dry run mode the agent records fares and price triggers but never buys a seat.'
+          : 'No bookings yet. Seats the agent books on auto-book routes appear here.';
+        tbody.innerHTML = `<tr><td colspan="10" class="py-12 text-center text-slate-400">${msg}</td></tr>`;
         return;
       }
       tbody.innerHTML = rows.map(b => {
@@ -921,6 +1054,7 @@
       if (!data.length) {
         if (state.priceChart) { state.priceChart.destroy(); state.priceChart = null; }
         canvas.style.display = 'none';
+        empty.textContent = `No fares recorded for this route yet. ${scheduleSentence()}`.trim();
         empty.classList.remove('hidden');
         return;
       }
@@ -990,7 +1124,7 @@
     function renderPriceTable(rows) {
       const tbody = document.getElementById('price-history-body');
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No observations yet — the scanner runs every 6 hours via GitHub Actions.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">${`No fares recorded for this route yet. ${scheduleSentence()}`.trim()}</td></tr>`;
         return;
       }
       tbody.innerHTML = rows.map(r => `
@@ -1015,7 +1149,7 @@
     function renderScanLog() {
       const tbody = document.getElementById('scan-log-body');
       if (!state.scanLog.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-12 text-center text-slate-400">Scanner runs every 6 hours via GitHub Actions — awaiting scan history.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-12 text-center text-slate-400">${`No scans logged yet. ${scheduleSentence()}`.trim()}</td></tr>`;
         return;
       }
       tbody.innerHTML = state.scanLog.map(r => {
