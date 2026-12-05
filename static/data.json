@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-05T07:50:08.136385+00:00",
+ "generated_at": "2026-12-05T20:32:38.593017+00:00",
  "stats": {
   "routes_monitored": 4,
   "held_bookings": 0,
-  "total_price_points": 12479,
-  "total_triggers": 27748,
-  "total_scans": 481,
+  "total_price_points": 12575,
+  "total_triggers": 27755,
+  "total_scans": 482,
   "last_scan": {
-   "started_at": "2026-12-05T07:36:52.550272",
+   "started_at": "2026-12-05T20:23:18.258399",
    "routes_checked": 4,
    "dates_checked": 132,
-   "trigger_count": 4,
+   "trigger_count": 7,
    "booking_count": 0,
    "error_count": 0,
    "dry_run": 1
@@ -67,6 +67,966 @@
  },
  "bookings": [],
  "price_history": [
+  {
+   "id": 46474,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-09",
+   "price_usd": 14536.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:32:32.168809"
+  },
+  {
+   "id": 46473,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-03",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:32:28.820508"
+  },
+  {
+   "id": 46472,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-19",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:59.230382"
+  },
+  {
+   "id": 46471,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-13",
+   "price_usd": 11019.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:55.881503"
+  },
+  {
+   "id": 46470,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-06",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:46.169801"
+  },
+  {
+   "id": 46469,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-05",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:42.783584"
+  },
+  {
+   "id": 46468,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-26",
+   "price_usd": 3706.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:33.005037"
+  },
+  {
+   "id": 46467,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-20",
+   "price_usd": 3706.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:29.715109"
+  },
+  {
+   "id": 46466,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-19",
+   "price_usd": 3706.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:26.381416"
+  },
+  {
+   "id": 46465,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-13",
+   "price_usd": 14536.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:23.069156"
+  },
+  {
+   "id": 46464,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-12",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:19.645298"
+  },
+  {
+   "id": 46463,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-06",
+   "price_usd": 3706.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:16.125392"
+  },
+  {
+   "id": 46462,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-05",
+   "price_usd": 3706.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:12.818665"
+  },
+  {
+   "id": 46461,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-30",
+   "price_usd": 3706.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:09.497008"
+  },
+  {
+   "id": 46460,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-29",
+   "price_usd": 3706.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:06.111430"
+  },
+  {
+   "id": 46459,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-23",
+   "price_usd": 4339.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:31:02.845460"
+  },
+  {
+   "id": 46458,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-22",
+   "price_usd": 4339.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:59.566530"
+  },
+  {
+   "id": 46457,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-16",
+   "price_usd": 11019.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:56.226375"
+  },
+  {
+   "id": 46456,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-15",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:52.899158"
+  },
+  {
+   "id": 46455,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-09",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:49.514739"
+  },
+  {
+   "id": 46454,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-08",
+   "price_usd": 4564.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:46.235276"
+  },
+  {
+   "id": 46453,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-02",
+   "price_usd": 4339.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:42.893088"
+  },
+  {
+   "id": 46452,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-01",
+   "price_usd": 9144.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:39.504305"
+  },
+  {
+   "id": 46451,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-26",
+   "price_usd": 9144.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:36.152695"
+  },
+  {
+   "id": 46450,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-25",
+   "price_usd": 9144.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:32.828141"
+  },
+  {
+   "id": 46449,
+   "origin": "JFK",
+   "destination": "MXP",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-19",
+   "price_usd": 9144.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:29.423119"
+  },
+  {
+   "id": 46448,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-10",
+   "price_usd": 5559.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:26.114317"
+  },
+  {
+   "id": 46447,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-09",
+   "price_usd": 5559.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:22.630701"
+  },
+  {
+   "id": 46446,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-03",
+   "price_usd": 4034.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:19.266535"
+  },
+  {
+   "id": 46445,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-02",
+   "price_usd": 4034.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:15.933469"
+  },
+  {
+   "id": 46444,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-27",
+   "price_usd": 4034.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:12.509560"
+  },
+  {
+   "id": 46443,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-26",
+   "price_usd": 4034.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:09.139018"
+  },
+  {
+   "id": 46442,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-20",
+   "price_usd": 4034.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:05.681412"
+  },
+  {
+   "id": 46441,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-19",
+   "price_usd": 5559.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:30:02.398347"
+  },
+  {
+   "id": 46440,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-13",
+   "price_usd": 5559.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:59.050282"
+  },
+  {
+   "id": 46439,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-12",
+   "price_usd": 5559.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:55.752193"
+  },
+  {
+   "id": 46438,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-06",
+   "price_usd": 4034.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:52.444665"
+  },
+  {
+   "id": 46437,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-05",
+   "price_usd": 4034.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:48.985336"
+  },
+  {
+   "id": 46436,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-27",
+   "price_usd": 4484.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:45.648684"
+  },
+  {
+   "id": 46435,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-19",
+   "price_usd": 4484.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:29.068440"
+  },
+  {
+   "id": 46434,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-13",
+   "price_usd": 4484.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:25.709100"
+  },
+  {
+   "id": 46433,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-12",
+   "price_usd": 4484.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:22.436225"
+  },
+  {
+   "id": 46432,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-05",
+   "price_usd": 4484.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:29:12.546979"
+  },
+  {
+   "id": 46431,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-23",
+   "price_usd": 4939.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:55.870819"
+  },
+  {
+   "id": 46430,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-22",
+   "price_usd": 6539.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:52.558690"
+  },
+  {
+   "id": 46429,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-16",
+   "price_usd": 4939.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:49.063420"
+  },
+  {
+   "id": 46428,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-15",
+   "price_usd": 4939.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:45.734594"
+  },
+  {
+   "id": 46427,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-09",
+   "price_usd": 4939.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:42.393353"
+  },
+  {
+   "id": 46426,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-08",
+   "price_usd": 4939.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:38.990336"
+  },
+  {
+   "id": 46425,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-02",
+   "price_usd": 4939.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:35.606285"
+  },
+  {
+   "id": 46424,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-01",
+   "price_usd": 9554.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:32.127695"
+  },
+  {
+   "id": 46423,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-25",
+   "price_usd": 9554.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:22.167184"
+  },
+  {
+   "id": 46422,
+   "origin": "ATL",
+   "destination": "LHR",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-19",
+   "price_usd": 10594.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:18.690325"
+  },
+  {
+   "id": 46421,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-10",
+   "price_usd": 13644.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:15.186754"
+  },
+  {
+   "id": 46420,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-09",
+   "price_usd": 13644.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:11.796360"
+  },
+  {
+   "id": 46419,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-03",
+   "price_usd": 13644.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:28:08.466736"
+  },
+  {
+   "id": 46418,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-26",
+   "price_usd": 13644.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:51.906106"
+  },
+  {
+   "id": 46417,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-20",
+   "price_usd": 13644.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:48.513157"
+  },
+  {
+   "id": 46416,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-19",
+   "price_usd": 10344.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:44.665668"
+  },
+  {
+   "id": 46415,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-13",
+   "price_usd": 10044.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:41.228793"
+  },
+  {
+   "id": 46414,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-12",
+   "price_usd": 11244.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:37.773669"
+  },
+  {
+   "id": 46413,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-06",
+   "price_usd": 9044.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:34.316249"
+  },
+  {
+   "id": 46412,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-27",
+   "price_usd": 8444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:24.480730"
+  },
+  {
+   "id": 46411,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-26",
+   "price_usd": 9444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:21.111686"
+  },
+  {
+   "id": 46410,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-20",
+   "price_usd": 7444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:17.756072"
+  },
+  {
+   "id": 46409,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-19",
+   "price_usd": 7444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:14.390117"
+  },
+  {
+   "id": 46408,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-13",
+   "price_usd": 7444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:11.059856"
+  },
+  {
+   "id": 46407,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-12",
+   "price_usd": 7844.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:07.698992"
+  },
+  {
+   "id": 46406,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-06",
+   "price_usd": 7444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:04.354841"
+  },
+  {
+   "id": 46405,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-05",
+   "price_usd": 7444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:27:01.060976"
+  },
+  {
+   "id": 46404,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-30",
+   "price_usd": 7444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:26:57.634164"
+  },
+  {
+   "id": 46403,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-16",
+   "price_usd": 9444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:26:34.605478"
+  },
+  {
+   "id": 46402,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-15",
+   "price_usd": 8444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:26:31.185147"
+  },
+  {
+   "id": 46401,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-09",
+   "price_usd": 8444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:26:27.808609"
+  },
+  {
+   "id": 46400,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-08",
+   "price_usd": 7444.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:26:24.393806"
+  },
+  {
+   "id": 46399,
+   "origin": "ATL",
+   "destination": "HND",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-25",
+   "price_usd": 8304.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:26:00.983576"
+  },
+  {
+   "id": 46398,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-10",
+   "price_usd": 5709.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:51.144604"
+  },
+  {
+   "id": 46397,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-03",
+   "price_usd": 4184.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:41.193354"
+  },
+  {
+   "id": 46396,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-04-02",
+   "price_usd": 5709.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:37.853106"
+  },
+  {
+   "id": 46395,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-27",
+   "price_usd": 5709.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:34.590586"
+  },
+  {
+   "id": 46394,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-26",
+   "price_usd": 4184.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:31.205939"
+  },
+  {
+   "id": 46393,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-20",
+   "price_usd": 4184.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:27.766006"
+  },
+  {
+   "id": 46392,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-19",
+   "price_usd": 4184.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:24.376909"
+  },
+  {
+   "id": 46391,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-12",
+   "price_usd": 4184.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:14.488654"
+  },
+  {
+   "id": 46390,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-06",
+   "price_usd": 4184.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:11.116612"
+  },
+  {
+   "id": 46389,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-03-05",
+   "price_usd": 4184.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:07.728059"
+  },
+  {
+   "id": 46388,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-27",
+   "price_usd": 4634.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:04.438986"
+  },
+  {
+   "id": 46387,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-26",
+   "price_usd": 4634.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:25:01.107790"
+  },
+  {
+   "id": 46386,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-12",
+   "price_usd": 4634.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:24:38.089719"
+  },
+  {
+   "id": 46385,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-02-06",
+   "price_usd": 4634.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:24:34.818122"
+  },
+  {
+   "id": 46384,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-30",
+   "price_usd": 4634.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:24:24.784333"
+  },
+  {
+   "id": 46383,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-29",
+   "price_usd": 4634.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:24:21.405829"
+  },
+  {
+   "id": 46382,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-22",
+   "price_usd": 7209.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:24:11.400065"
+  },
+  {
+   "id": 46381,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2027-01-09",
+   "price_usd": 7209.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:23:54.782441"
+  },
+  {
+   "id": 46380,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-26",
+   "price_usd": 9384.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:23:31.774491"
+  },
+  {
+   "id": 46379,
+   "origin": "ATL",
+   "destination": "CDG",
+   "cabin": "delta_one",
+   "travel_date": "2026-12-25",
+   "price_usd": 9384.0,
+   "source": "google_flights",
+   "scanned_at": "2026-12-05T20:23:28.246600"
+  },
   {
    "id": 46378,
    "origin": "JFK",
@@ -4106,969 +5066,20 @@
    "price_usd": 13644.0,
    "source": "google_flights",
    "scanned_at": "2026-12-02T02:14:00.003142"
-  },
-  {
-   "id": 45974,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-04-02",
-   "price_usd": 13644.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:56.654598"
-  },
-  {
-   "id": 45973,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-27",
-   "price_usd": 13644.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:53.320912"
-  },
-  {
-   "id": 45972,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-20",
-   "price_usd": 13644.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:43.180204"
-  },
-  {
-   "id": 45971,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-19",
-   "price_usd": 12444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:39.452915"
-  },
-  {
-   "id": 45970,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-13",
-   "price_usd": 10044.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:35.944220"
-  },
-  {
-   "id": 45969,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-06",
-   "price_usd": 10044.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:25.761855"
-  },
-  {
-   "id": 45968,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-05",
-   "price_usd": 8444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:22.334801"
-  },
-  {
-   "id": 45967,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-27",
-   "price_usd": 10644.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:18.796821"
-  },
-  {
-   "id": 45966,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-26",
-   "price_usd": 7844.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:15.433213"
-  },
-  {
-   "id": 45965,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-20",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:12.099775"
-  },
-  {
-   "id": 45964,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-19",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:08.801565"
-  },
-  {
-   "id": 45963,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-13",
-   "price_usd": 7844.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:05.458363"
-  },
-  {
-   "id": 45962,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-12",
-   "price_usd": 7844.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:13:01.813393"
-  },
-  {
-   "id": 45961,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-06",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:58.209794"
-  },
-  {
-   "id": 45960,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-05",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:54.660151"
-  },
-  {
-   "id": 45959,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-29",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:44.712640"
-  },
-  {
-   "id": 45958,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-23",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:41.347685"
-  },
-  {
-   "id": 45957,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-22",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:37.819805"
-  },
-  {
-   "id": 45956,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-09",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:20.528082"
-  },
-  {
-   "id": 45955,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-02",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:10.356824"
-  },
-  {
-   "id": 45954,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-01",
-   "price_usd": 7444.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:12:06.929468"
-  },
-  {
-   "id": 45953,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-25",
-   "price_usd": 8304.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:11:56.305607"
-  },
-  {
-   "id": 45952,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-18",
-   "price_usd": 9504.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:11:46.507016"
-  },
-  {
-   "id": 45951,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-04-03",
-   "price_usd": 5709.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:11:43.039492"
-  },
-  {
-   "id": 45950,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-04-02",
-   "price_usd": 5709.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:11:39.640716"
-  },
-  {
-   "id": 45949,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-27",
-   "price_usd": 5709.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:11:36.092940"
-  },
-  {
-   "id": 45948,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-13",
-   "price_usd": 4184.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:11:12.405218"
-  },
-  {
-   "id": 45947,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-05",
-   "price_usd": 4184.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:10:55.421218"
-  },
-  {
-   "id": 45946,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-27",
-   "price_usd": 4634.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:10:51.990045"
-  },
-  {
-   "id": 45945,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-20",
-   "price_usd": 4634.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:10:42.057753"
-  },
-  {
-   "id": 45944,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-13",
-   "price_usd": 4634.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:10:32.054304"
-  },
-  {
-   "id": 45943,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-30",
-   "price_usd": 4634.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:10:08.489669"
-  },
-  {
-   "id": 45942,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-29",
-   "price_usd": 4634.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:10:05.181349"
-  },
-  {
-   "id": 45941,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-22",
-   "price_usd": 4634.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:09:54.973616"
-  },
-  {
-   "id": 45940,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-16",
-   "price_usd": 7209.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:09:51.438549"
-  },
-  {
-   "id": 45939,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-15",
-   "price_usd": 7209.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:09:47.927844"
-  },
-  {
-   "id": 45938,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-01",
-   "price_usd": 7209.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:09:24.414027"
-  },
-  {
-   "id": 45937,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-19",
-   "price_usd": 9384.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:09:07.862674"
-  },
-  {
-   "id": 45936,
-   "origin": "ATL",
-   "destination": "CDG",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-18",
-   "price_usd": 9384.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-02T02:09:04.414560"
-  },
-  {
-   "id": 45935,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-04-02",
-   "price_usd": 11019.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:01:36.870169"
-  },
-  {
-   "id": 45934,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-27",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:01:33.475755"
-  },
-  {
-   "id": 45933,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-26",
-   "price_usd": 4564.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:01:30.039005"
-  },
-  {
-   "id": 45932,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-20",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:01:26.750598"
-  },
-  {
-   "id": 45931,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-13",
-   "price_usd": 11019.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:01:16.697904"
-  },
-  {
-   "id": 45930,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-12",
-   "price_usd": 14536.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:01:13.154078"
-  },
-  {
-   "id": 45929,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-06",
-   "price_usd": 4564.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:01:09.757868"
-  },
-  {
-   "id": 45928,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-27",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:59.910124"
-  },
-  {
-   "id": 45927,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-26",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:56.489739"
-  },
-  {
-   "id": 45926,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-20",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:53.227869"
-  },
-  {
-   "id": 45925,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-19",
-   "price_usd": 4564.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:49.906300"
-  },
-  {
-   "id": 45924,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-13",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:46.493837"
-  },
-  {
-   "id": 45923,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-06",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:36.469828"
-  },
-  {
-   "id": 45922,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-05",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:33.075764"
-  },
-  {
-   "id": 45921,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-30",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:29.700687"
-  },
-  {
-   "id": 45920,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-23",
-   "price_usd": 3706.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:19.810313"
-  },
-  {
-   "id": 45919,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-16",
-   "price_usd": 4564.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:09.651571"
-  },
-  {
-   "id": 45918,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-15",
-   "price_usd": 4339.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:06.319766"
-  },
-  {
-   "id": 45917,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-09",
-   "price_usd": 4564.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T02:00:02.972648"
-  },
-  {
-   "id": 45916,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-08",
-   "price_usd": 4564.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:59.658868"
-  },
-  {
-   "id": 45915,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-01",
-   "price_usd": 4339.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:49.706816"
-  },
-  {
-   "id": 45914,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-26",
-   "price_usd": 9144.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:46.302114"
-  },
-  {
-   "id": 45913,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-25",
-   "price_usd": 9144.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:42.921088"
-  },
-  {
-   "id": 45912,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-19",
-   "price_usd": 11019.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:39.607812"
-  },
-  {
-   "id": 45911,
-   "origin": "JFK",
-   "destination": "MXP",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-18",
-   "price_usd": 11019.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:36.186284"
-  },
-  {
-   "id": 45910,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-04-03",
-   "price_usd": 5559.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:32.744799"
-  },
-  {
-   "id": 45909,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-04-02",
-   "price_usd": 4034.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:29.406622"
-  },
-  {
-   "id": 45908,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-27",
-   "price_usd": 4034.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:26.022004"
-  },
-  {
-   "id": 45907,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-26",
-   "price_usd": 4034.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:22.636498"
-  },
-  {
-   "id": 45906,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-20",
-   "price_usd": 4034.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:19.227774"
-  },
-  {
-   "id": 45905,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-19",
-   "price_usd": 5559.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:15.922436"
-  },
-  {
-   "id": 45904,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-13",
-   "price_usd": 5559.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:12.557062"
-  },
-  {
-   "id": 45903,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-12",
-   "price_usd": 5559.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:09.233047"
-  },
-  {
-   "id": 45902,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-06",
-   "price_usd": 4034.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:05.886293"
-  },
-  {
-   "id": 45901,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-05",
-   "price_usd": 4034.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:59:02.402298"
-  },
-  {
-   "id": 45900,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-27",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:59.086139"
-  },
-  {
-   "id": 45899,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-20",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:49.007900"
-  },
-  {
-   "id": 45898,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-19",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:45.610979"
-  },
-  {
-   "id": 45897,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-13",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:42.261860"
-  },
-  {
-   "id": 45896,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-12",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:38.961115"
-  },
-  {
-   "id": 45895,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-06",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:35.623637"
-  },
-  {
-   "id": 45894,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-02-05",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:32.339983"
-  },
-  {
-   "id": 45893,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-30",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:28.979006"
-  },
-  {
-   "id": 45892,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-29",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:25.623022"
-  },
-  {
-   "id": 45891,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-23",
-   "price_usd": 4484.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:22.296229"
-  },
-  {
-   "id": 45890,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-22",
-   "price_usd": 6384.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:18.933433"
-  },
-  {
-   "id": 45889,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-15",
-   "price_usd": 6539.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:08.734967"
-  },
-  {
-   "id": 45888,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-09",
-   "price_usd": 4939.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:05.298791"
-  },
-  {
-   "id": 45887,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-08",
-   "price_usd": 4939.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:58:01.966483"
-  },
-  {
-   "id": 45886,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-02",
-   "price_usd": 4939.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:58.536824"
-  },
-  {
-   "id": 45885,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2027-01-01",
-   "price_usd": 4939.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:55.098141"
-  },
-  {
-   "id": 45884,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-25",
-   "price_usd": 9554.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:44.955459"
-  },
-  {
-   "id": 45883,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-19",
-   "price_usd": 9554.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:41.636559"
-  },
-  {
-   "id": 45882,
-   "origin": "ATL",
-   "destination": "LHR",
-   "cabin": "delta_one",
-   "travel_date": "2026-12-18",
-   "price_usd": 15843.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:38.111385"
-  },
-  {
-   "id": 45881,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-04-02",
-   "price_usd": 13644.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:27.917492"
-  },
-  {
-   "id": 45880,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-27",
-   "price_usd": 13644.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:24.432075"
-  },
-  {
-   "id": 45879,
-   "origin": "ATL",
-   "destination": "HND",
-   "cabin": "delta_one",
-   "travel_date": "2027-03-19",
-   "price_usd": 9347.0,
-   "source": "google_flights",
-   "scanned_at": "2026-12-01T01:57:07.364823"
   }
  ],
  "scan_log": [
+  {
+   "id": 534,
+   "started_at": "2026-12-05T20:23:18.258399",
+   "finished_at": "2026-12-05T20:32:38.590513",
+   "routes_checked": 4,
+   "dates_checked": 132,
+   "trigger_count": 7,
+   "booking_count": 0,
+   "error_count": 0,
+   "dry_run": 1
+  },
   {
    "id": 533,
    "started_at": "2026-12-05T07:36:52.550272",
@@ -5387,17 +5398,6 @@
    "booking_count": 0,
    "error_count": 0,
    "dry_run": 1
-  },
-  {
-   "id": 504,
-   "started_at": "2026-11-19T07:22:25.458530",
-   "finished_at": "2026-11-19T07:33:15.529258",
-   "routes_checked": 4,
-   "dates_checked": 128,
-   "trigger_count": 2,
-   "booking_count": 0,
-   "error_count": 0,
-   "dry_run": 1
   }
  ],
  "price_summary": {
@@ -5434,232 +5434,232 @@
     "travel_date": "2026-12-19",
     "min_price": 4584.0,
     "max_price": 14686.0,
-    "avg_price": 9300.0,
-    "observations": 396
+    "avg_price": 9303.0,
+    "observations": 398
    },
    {
     "travel_date": "2026-12-25",
     "min_price": 4564.0,
     "max_price": 14536.0,
-    "avg_price": 7886.0,
-    "observations": 381
+    "avg_price": 7898.0,
+    "observations": 385
    },
    {
     "travel_date": "2026-12-26",
     "min_price": 4339.0,
     "max_price": 15993.0,
-    "avg_price": 9407.0,
-    "observations": 384
+    "avg_price": 9406.0,
+    "observations": 386
    },
    {
     "travel_date": "2027-01-01",
     "min_price": 3456.0,
-    "max_price": 9144.0,
-    "avg_price": 5212.0,
-    "observations": 387
+    "max_price": 9554.0,
+    "avg_price": 5234.0,
+    "observations": 389
    },
    {
     "travel_date": "2027-01-02",
     "min_price": 3456.0,
     "max_price": 7444.0,
-    "avg_price": 5384.0,
-    "observations": 384
+    "avg_price": 5380.0,
+    "observations": 386
    },
    {
     "travel_date": "2027-01-08",
     "min_price": 3456.0,
     "max_price": 14536.0,
-    "avg_price": 6038.0,
-    "observations": 371
+    "avg_price": 6035.0,
+    "observations": 374
    },
    {
     "travel_date": "2027-01-09",
     "min_price": 3606.0,
     "max_price": 11019.0,
-    "avg_price": 6231.0,
-    "observations": 383
+    "avg_price": 6232.0,
+    "observations": 387
    },
    {
     "travel_date": "2027-01-15",
     "min_price": 3456.0,
     "max_price": 11019.0,
-    "avg_price": 5531.0,
-    "observations": 385
+    "avg_price": 5534.0,
+    "observations": 388
    },
    {
     "travel_date": "2027-01-16",
     "min_price": 3556.0,
     "max_price": 14536.0,
-    "avg_price": 6419.0,
-    "observations": 391
+    "avg_price": 6435.0,
+    "observations": 394
    },
    {
     "travel_date": "2027-01-22",
     "min_price": 3456.0,
     "max_price": 8669.0,
-    "avg_price": 5113.0,
-    "observations": 398
+    "avg_price": 5120.0,
+    "observations": 401
    },
    {
     "travel_date": "2027-01-23",
     "min_price": 3456.0,
     "max_price": 7444.0,
     "avg_price": 4747.0,
-    "observations": 383
+    "observations": 385
    },
    {
     "travel_date": "2027-01-29",
     "min_price": 3456.0,
     "max_price": 7444.0,
-    "avg_price": 4799.0,
-    "observations": 387
+    "avg_price": 4796.0,
+    "observations": 389
    },
    {
     "travel_date": "2027-01-30",
     "min_price": 3456.0,
     "max_price": 8511.0,
-    "avg_price": 4864.0,
-    "observations": 375
+    "avg_price": 4867.0,
+    "observations": 378
    },
    {
     "travel_date": "2027-02-05",
     "min_price": 3456.0,
     "max_price": 11019.0,
-    "avg_price": 4949.0,
-    "observations": 379
+    "avg_price": 4952.0,
+    "observations": 382
    },
    {
     "travel_date": "2027-02-06",
     "min_price": 3456.0,
     "max_price": 7444.0,
-    "avg_price": 4598.0,
-    "observations": 371
+    "avg_price": 4603.0,
+    "observations": 374
    },
    {
     "travel_date": "2027-02-12",
     "min_price": 3556.0,
     "max_price": 11169.0,
     "avg_price": 5350.0,
-    "observations": 390
+    "observations": 394
    },
    {
     "travel_date": "2027-02-13",
     "min_price": 3456.0,
     "max_price": 14536.0,
-    "avg_price": 4664.0,
-    "observations": 388
+    "avg_price": 4695.0,
+    "observations": 391
    },
    {
     "travel_date": "2027-02-19",
     "min_price": 3506.0,
     "max_price": 11019.0,
-    "avg_price": 4898.0,
-    "observations": 383
+    "avg_price": 4901.0,
+    "observations": 386
    },
    {
     "travel_date": "2027-02-20",
     "min_price": 3456.0,
     "max_price": 11019.0,
-    "avg_price": 4842.0,
-    "observations": 382
+    "avg_price": 4846.0,
+    "observations": 384
    },
    {
     "travel_date": "2027-02-26",
     "min_price": 3506.0,
-    "max_price": 8429.0,
-    "avg_price": 5037.0,
-    "observations": 325
+    "max_price": 9444.0,
+    "avg_price": 5045.0,
+    "observations": 328
    },
    {
     "travel_date": "2027-02-27",
     "min_price": 3506.0,
     "max_price": 10644.0,
-    "avg_price": 4738.0,
-    "observations": 314
+    "avg_price": 4749.0,
+    "observations": 317
    },
    {
     "travel_date": "2027-03-05",
     "min_price": 4034.0,
     "max_price": 11169.0,
-    "avg_price": 6469.0,
-    "observations": 238
+    "avg_price": 6441.0,
+    "observations": 241
    },
    {
     "travel_date": "2027-03-06",
     "min_price": 3606.0,
     "max_price": 10044.0,
     "avg_price": 5434.0,
-    "observations": 228
+    "observations": 232
    },
    {
     "travel_date": "2027-03-12",
     "min_price": 4034.0,
     "max_price": 14536.0,
-    "avg_price": 7199.0,
-    "observations": 174
+    "avg_price": 7195.0,
+    "observations": 177
    },
    {
     "travel_date": "2027-03-13",
     "min_price": 4034.0,
     "max_price": 14536.0,
-    "avg_price": 8232.0,
-    "observations": 163
+    "avg_price": 8244.0,
+    "observations": 166
    },
    {
     "travel_date": "2027-03-19",
     "min_price": 3706.0,
     "max_price": 12444.0,
-    "avg_price": 6302.0,
-    "observations": 110
+    "avg_price": 6297.0,
+    "observations": 114
    },
    {
     "travel_date": "2027-03-20",
     "min_price": 3706.0,
     "max_price": 13644.0,
-    "avg_price": 5933.0,
-    "observations": 103
+    "avg_price": 5971.0,
+    "observations": 106
    },
    {
     "travel_date": "2027-03-26",
     "min_price": 3706.0,
     "max_price": 13644.0,
-    "avg_price": 5642.0,
-    "observations": 64
+    "avg_price": 5716.0,
+    "observations": 67
    },
    {
     "travel_date": "2027-03-27",
     "min_price": 3706.0,
     "max_price": 14572.0,
-    "avg_price": 6778.0,
-    "observations": 61
+    "avg_price": 6717.0,
+    "observations": 63
    },
    {
     "travel_date": "2027-04-02",
     "min_price": 4034.0,
     "max_price": 14572.0,
-    "avg_price": 8484.0,
-    "observations": 37
+    "avg_price": 8299.0,
+    "observations": 39
    },
    {
     "travel_date": "2027-04-03",
     "min_price": 4034.0,
     "max_price": 14572.0,
-    "avg_price": 6806.0,
-    "observations": 28
+    "avg_price": 6781.0,
+    "observations": 32
    },
    {
     "travel_date": "2027-04-09",
     "min_price": 4184.0,
     "max_price": 14536.0,
-    "avg_price": 8886.0,
-    "observations": 7
+    "avg_price": 9594.0,
+    "observations": 10
    },
    {
     "travel_date": "2027-04-10",
     "min_price": 5559.0,
-    "max_price": 5709.0,
-    "avg_price": 5634.0,
-    "observations": 2
+    "max_price": 13644.0,
+    "avg_price": 7236.0,
+    "observations": 5
    }
   ],
   "ATL|CDG": [
@@ -5702,15 +5702,15 @@
     "travel_date": "2026-12-25",
     "min_price": 4634.0,
     "max_price": 9384.0,
-    "avg_price": 6831.0,
-    "observations": 89
+    "avg_price": 6859.0,
+    "observations": 90
    },
    {
     "travel_date": "2026-12-26",
     "min_price": 4634.0,
     "max_price": 9384.0,
-    "avg_price": 6132.0,
-    "observations": 98
+    "avg_price": 6165.0,
+    "observations": 99
    },
    {
     "travel_date": "2027-01-01",
@@ -5737,8 +5737,8 @@
     "travel_date": "2027-01-09",
     "min_price": 4584.0,
     "max_price": 7209.0,
-    "avg_price": 4998.0,
-    "observations": 98
+    "avg_price": 5021.0,
+    "observations": 99
    },
    {
     "travel_date": "2027-01-15",
@@ -5758,8 +5758,8 @@
     "travel_date": "2027-01-22",
     "min_price": 4634.0,
     "max_price": 8669.0,
-    "avg_price": 5697.0,
-    "observations": 103
+    "avg_price": 5712.0,
+    "observations": 104
    },
    {
     "travel_date": "2027-01-23",
@@ -5772,15 +5772,15 @@
     "travel_date": "2027-01-29",
     "min_price": 4184.0,
     "max_price": 6534.0,
-    "avg_price": 4818.0,
-    "observations": 98
+    "avg_price": 4817.0,
+    "observations": 99
    },
    {
     "travel_date": "2027-01-30",
     "min_price": 4134.0,
     "max_price": 6534.0,
-    "avg_price": 4981.0,
-    "observations": 94
+    "avg_price": 4977.0,
+    "observations": 95
    },
    {
     "travel_date": "2027-02-05",
@@ -5793,15 +5793,15 @@
     "travel_date": "2027-02-06",
     "min_price": 4134.0,
     "max_price": 4634.0,
-    "avg_price": 4330.0,
-    "observations": 90
+    "avg_price": 4333.0,
+    "observations": 91
    },
    {
     "travel_date": "2027-02-12",
     "min_price": 4184.0,
     "max_price": 8669.0,
-    "avg_price": 5251.0,
-    "observations": 94
+    "avg_price": 5245.0,
+    "observations": 95
    },
    {
     "travel_date": "2027-02-13",
@@ -5828,36 +5828,36 @@
     "travel_date": "2027-02-26",
     "min_price": 4134.0,
     "max_price": 4634.0,
-    "avg_price": 4215.0,
-    "observations": 83
+    "avg_price": 4220.0,
+    "observations": 84
    },
    {
     "travel_date": "2027-02-27",
     "min_price": 4184.0,
     "max_price": 5709.0,
-    "avg_price": 4294.0,
-    "observations": 76
+    "avg_price": 4298.0,
+    "observations": 77
    },
    {
     "travel_date": "2027-03-05",
     "min_price": 4184.0,
     "max_price": 8669.0,
-    "avg_price": 6469.0,
-    "observations": 53
+    "avg_price": 6427.0,
+    "observations": 54
    },
    {
     "travel_date": "2027-03-06",
     "min_price": 4184.0,
     "max_price": 5709.0,
-    "avg_price": 4428.0,
-    "observations": 50
+    "avg_price": 4423.0,
+    "observations": 51
    },
    {
     "travel_date": "2027-03-12",
     "min_price": 4184.0,
     "max_price": 5709.0,
-    "avg_price": 4874.0,
-    "observations": 42
+    "avg_price": 4858.0,
+    "observations": 43
    },
    {
     "travel_date": "2027-03-13",
@@ -5870,43 +5870,43 @@
     "travel_date": "2027-03-19",
     "min_price": 4184.0,
     "max_price": 5709.0,
-    "avg_price": 4375.0,
-    "observations": 24
+    "avg_price": 4367.0,
+    "observations": 25
    },
    {
     "travel_date": "2027-03-20",
     "min_price": 4184.0,
     "max_price": 4184.0,
     "avg_price": 4184.0,
-    "observations": 21
+    "observations": 22
    },
    {
     "travel_date": "2027-03-26",
     "min_price": 4184.0,
     "max_price": 4184.0,
     "avg_price": 4184.0,
-    "observations": 17
+    "observations": 18
    },
    {
     "travel_date": "2027-03-27",
     "min_price": 5709.0,
     "max_price": 5709.0,
     "avg_price": 5709.0,
-    "observations": 17
+    "observations": 18
    },
    {
     "travel_date": "2027-04-02",
     "min_price": 5709.0,
     "max_price": 5709.0,
     "avg_price": 5709.0,
-    "observations": 11
+    "observations": 12
    },
    {
     "travel_date": "2027-04-03",
     "min_price": 4184.0,
     "max_price": 5709.0,
-    "avg_price": 5137.0,
-    "observations": 8
+    "avg_price": 5031.0,
+    "observations": 9
    },
    {
     "travel_date": "2027-04-09",
@@ -5920,7 +5920,7 @@
     "min_price": 5709.0,
     "max_price": 5709.0,
     "avg_price": 5709.0,
-    "observations": 1
+    "observations": 2
    }
   ],
   "ATL|HND": [
@@ -5963,8 +5963,8 @@
     "travel_date": "2026-12-25",
     "min_price": 6211.0,
     "max_price": 8304.0,
-    "avg_price": 6426.0,
-    "observations": 96
+    "avg_price": 6445.0,
+    "observations": 97
    },
    {
     "travel_date": "2026-12-26",
@@ -5991,29 +5991,29 @@
     "travel_date": "2027-01-08",
     "min_price": 6211.0,
     "max_price": 7444.0,
-    "avg_price": 6421.0,
-    "observations": 93
+    "avg_price": 6432.0,
+    "observations": 94
    },
    {
     "travel_date": "2027-01-09",
     "min_price": 6211.0,
     "max_price": 8572.0,
-    "avg_price": 6592.0,
-    "observations": 96
+    "avg_price": 6611.0,
+    "observations": 97
    },
    {
     "travel_date": "2027-01-15",
     "min_price": 6211.0,
     "max_price": 8572.0,
-    "avg_price": 6602.0,
-    "observations": 97
+    "avg_price": 6621.0,
+    "observations": 98
    },
    {
     "travel_date": "2027-01-16",
     "min_price": 6211.0,
-    "max_price": 8572.0,
-    "avg_price": 6641.0,
-    "observations": 92
+    "max_price": 9444.0,
+    "avg_price": 6671.0,
+    "observations": 93
    },
    {
     "travel_date": "2027-01-22",
@@ -6040,64 +6040,64 @@
     "travel_date": "2027-01-30",
     "min_price": 6211.0,
     "max_price": 8511.0,
-    "avg_price": 6719.0,
-    "observations": 91
+    "avg_price": 6726.0,
+    "observations": 92
    },
    {
     "travel_date": "2027-02-05",
     "min_price": 6211.0,
     "max_price": 8572.0,
-    "avg_price": 6495.0,
-    "observations": 90
+    "avg_price": 6505.0,
+    "observations": 91
    },
    {
     "travel_date": "2027-02-06",
     "min_price": 6211.0,
     "max_price": 7444.0,
-    "avg_price": 6400.0,
-    "observations": 90
+    "avg_price": 6412.0,
+    "observations": 91
    },
    {
     "travel_date": "2027-02-12",
     "min_price": 6211.0,
     "max_price": 7844.0,
-    "avg_price": 6523.0,
-    "observations": 99
+    "avg_price": 6536.0,
+    "observations": 100
    },
    {
     "travel_date": "2027-02-13",
     "min_price": 6211.0,
     "max_price": 8572.0,
-    "avg_price": 6577.0,
-    "observations": 94
+    "avg_price": 6586.0,
+    "observations": 95
    },
    {
     "travel_date": "2027-02-19",
     "min_price": 6211.0,
     "max_price": 7444.0,
-    "avg_price": 6433.0,
-    "observations": 97
+    "avg_price": 6443.0,
+    "observations": 98
    },
    {
     "travel_date": "2027-02-20",
     "min_price": 6211.0,
     "max_price": 7444.0,
-    "avg_price": 6425.0,
-    "observations": 91
+    "avg_price": 6436.0,
+    "observations": 92
    },
    {
     "travel_date": "2027-02-26",
     "min_price": 6411.0,
-    "max_price": 8311.0,
-    "avg_price": 6752.0,
-    "observations": 83
+    "max_price": 9444.0,
+    "avg_price": 6784.0,
+    "observations": 84
    },
    {
     "travel_date": "2027-02-27",
     "min_price": 6411.0,
     "max_price": 10644.0,
-    "avg_price": 7053.0,
-    "observations": 73
+    "avg_price": 7072.0,
+    "observations": 74
    },
    {
     "travel_date": "2027-03-05",
@@ -6110,43 +6110,43 @@
     "travel_date": "2027-03-06",
     "min_price": 7411.0,
     "max_price": 10044.0,
-    "avg_price": 8919.0,
-    "observations": 59
+    "avg_price": 8921.0,
+    "observations": 60
    },
    {
     "travel_date": "2027-03-12",
     "min_price": 7535.0,
     "max_price": 12172.0,
-    "avg_price": 9185.0,
-    "observations": 43
+    "avg_price": 9232.0,
+    "observations": 44
    },
    {
     "travel_date": "2027-03-13",
     "min_price": 6935.0,
     "max_price": 10044.0,
-    "avg_price": 9008.0,
-    "observations": 38
+    "avg_price": 9035.0,
+    "observations": 39
    },
    {
     "travel_date": "2027-03-19",
     "min_price": 8772.0,
     "max_price": 12444.0,
-    "avg_price": 10839.0,
-    "observations": 31
+    "avg_price": 10824.0,
+    "observations": 32
    },
    {
     "travel_date": "2027-03-20",
     "min_price": 11372.0,
     "max_price": 13644.0,
-    "avg_price": 11736.0,
-    "observations": 25
+    "avg_price": 11809.0,
+    "observations": 26
    },
    {
     "travel_date": "2027-03-26",
     "min_price": 11372.0,
     "max_price": 13644.0,
-    "avg_price": 11629.0,
-    "observations": 13
+    "avg_price": 11773.0,
+    "observations": 14
    },
    {
     "travel_date": "2027-03-27",
@@ -6166,11 +6166,18 @@
     "travel_date": "2027-04-03",
     "min_price": 13644.0,
     "max_price": 14572.0,
-    "avg_price": 13953.0,
-    "observations": 6
+    "avg_price": 13909.0,
+    "observations": 7
    },
    {
     "travel_date": "2027-04-09",
+    "min_price": 13644.0,
+    "max_price": 13644.0,
+    "avg_price": 13644.0,
+    "observations": 2
+   },
+   {
+    "travel_date": "2027-04-10",
     "min_price": 13644.0,
     "max_price": 13644.0,
     "avg_price": 13644.0,
@@ -6210,15 +6217,15 @@
     "travel_date": "2026-12-19",
     "min_price": 9554.0,
     "max_price": 12564.0,
-    "avg_price": 11643.0,
-    "observations": 102
+    "avg_price": 11633.0,
+    "observations": 103
    },
    {
     "travel_date": "2026-12-25",
     "min_price": 4939.0,
     "max_price": 10744.0,
-    "avg_price": 8662.0,
-    "observations": 99
+    "avg_price": 8671.0,
+    "observations": 100
    },
    {
     "travel_date": "2026-12-26",
@@ -6230,58 +6237,58 @@
    {
     "travel_date": "2027-01-01",
     "min_price": 4434.0,
-    "max_price": 6539.0,
-    "avg_price": 5155.0,
-    "observations": 92
+    "max_price": 9554.0,
+    "avg_price": 5203.0,
+    "observations": 93
    },
    {
     "travel_date": "2027-01-02",
     "min_price": 4434.0,
     "max_price": 6539.0,
-    "avg_price": 5523.0,
-    "observations": 99
+    "avg_price": 5517.0,
+    "observations": 100
    },
    {
     "travel_date": "2027-01-08",
     "min_price": 4434.0,
     "max_price": 6539.0,
-    "avg_price": 4765.0,
-    "observations": 92
+    "avg_price": 4767.0,
+    "observations": 93
    },
    {
     "travel_date": "2027-01-09",
     "min_price": 4484.0,
     "max_price": 6384.0,
-    "avg_price": 5807.0,
-    "observations": 95
+    "avg_price": 5798.0,
+    "observations": 96
    },
    {
     "travel_date": "2027-01-15",
     "min_price": 4434.0,
     "max_price": 6539.0,
     "avg_price": 4964.0,
-    "observations": 100
+    "observations": 101
    },
    {
     "travel_date": "2027-01-16",
     "min_price": 4434.0,
     "max_price": 6539.0,
-    "avg_price": 4608.0,
-    "observations": 97
+    "avg_price": 4612.0,
+    "observations": 98
    },
    {
     "travel_date": "2027-01-22",
     "min_price": 3984.0,
     "max_price": 6539.0,
-    "avg_price": 4520.0,
-    "observations": 95
+    "avg_price": 4541.0,
+    "observations": 96
    },
    {
     "travel_date": "2027-01-23",
     "min_price": 3984.0,
     "max_price": 4939.0,
-    "avg_price": 4361.0,
-    "observations": 94
+    "avg_price": 4367.0,
+    "observations": 95
    },
    {
     "travel_date": "2027-01-29",
@@ -6301,8 +6308,8 @@
     "travel_date": "2027-02-05",
     "min_price": 3984.0,
     "max_price": 4484.0,
-    "avg_price": 4200.0,
-    "observations": 95
+    "avg_price": 4203.0,
+    "observations": 96
    },
    {
     "travel_date": "2027-02-06",
@@ -6315,22 +6322,22 @@
     "travel_date": "2027-02-12",
     "min_price": 3984.0,
     "max_price": 4484.0,
-    "avg_price": 4144.0,
-    "observations": 99
+    "avg_price": 4148.0,
+    "observations": 100
    },
    {
     "travel_date": "2027-02-13",
     "min_price": 3984.0,
     "max_price": 4484.0,
-    "avg_price": 4148.0,
-    "observations": 96
+    "avg_price": 4151.0,
+    "observations": 97
    },
    {
     "travel_date": "2027-02-19",
     "min_price": 3984.0,
     "max_price": 4484.0,
-    "avg_price": 4104.0,
-    "observations": 97
+    "avg_price": 4108.0,
+    "observations": 98
    },
    {
     "travel_date": "2027-02-20",
@@ -6350,92 +6357,92 @@
     "travel_date": "2027-02-27",
     "min_price": 4034.0,
     "max_price": 5559.0,
-    "avg_price": 4221.0,
-    "observations": 82
+    "avg_price": 4224.0,
+    "observations": 83
    },
    {
     "travel_date": "2027-03-05",
     "min_price": 4034.0,
     "max_price": 4034.0,
     "avg_price": 4034.0,
-    "observations": 63
+    "observations": 64
    },
    {
     "travel_date": "2027-03-06",
     "min_price": 4034.0,
     "max_price": 4034.0,
     "avg_price": 4034.0,
-    "observations": 58
+    "observations": 59
    },
    {
     "travel_date": "2027-03-12",
     "min_price": 4034.0,
     "max_price": 5559.0,
-    "avg_price": 4324.0,
-    "observations": 42
+    "avg_price": 4353.0,
+    "observations": 43
    },
    {
     "travel_date": "2027-03-13",
     "min_price": 4034.0,
     "max_price": 5559.0,
-    "avg_price": 4738.0,
-    "observations": 39
+    "avg_price": 4758.0,
+    "observations": 40
    },
    {
     "travel_date": "2027-03-19",
     "min_price": 4034.0,
     "max_price": 5559.0,
-    "avg_price": 4665.0,
-    "observations": 29
+    "avg_price": 4695.0,
+    "observations": 30
    },
    {
     "travel_date": "2027-03-20",
     "min_price": 4034.0,
     "max_price": 4034.0,
     "avg_price": 4034.0,
-    "observations": 28
+    "observations": 29
    },
    {
     "travel_date": "2027-03-26",
     "min_price": 4034.0,
     "max_price": 4034.0,
     "avg_price": 4034.0,
-    "observations": 18
+    "observations": 19
    },
    {
     "travel_date": "2027-03-27",
     "min_price": 4034.0,
     "max_price": 4034.0,
     "avg_price": 4034.0,
-    "observations": 15
+    "observations": 16
    },
    {
     "travel_date": "2027-04-02",
     "min_price": 4034.0,
     "max_price": 4034.0,
     "avg_price": 4034.0,
-    "observations": 9
+    "observations": 10
    },
    {
     "travel_date": "2027-04-03",
     "min_price": 4034.0,
     "max_price": 5559.0,
-    "avg_price": 4797.0,
-    "observations": 8
+    "avg_price": 4712.0,
+    "observations": 9
    },
    {
     "travel_date": "2027-04-09",
     "min_price": 5559.0,
     "max_price": 5559.0,
     "avg_price": 5559.0,
-    "observations": 2
+    "observations": 3
    },
    {
     "travel_date": "2027-04-10",
     "min_price": 5559.0,
     "max_price": 5559.0,
     "avg_price": 5559.0,
-    "observations": 1
+    "observations": 2
    }
   ],
   "JFK|MXP": [
@@ -6471,141 +6478,141 @@
     "travel_date": "2026-12-19",
     "min_price": 8379.0,
     "max_price": 14686.0,
-    "avg_price": 11057.0,
-    "observations": 96
+    "avg_price": 11037.0,
+    "observations": 97
    },
    {
     "travel_date": "2026-12-25",
     "min_price": 4564.0,
     "max_price": 14536.0,
-    "avg_price": 9506.0,
-    "observations": 97
+    "avg_price": 9502.0,
+    "observations": 98
    },
    {
     "travel_date": "2026-12-26",
     "min_price": 4339.0,
     "max_price": 14686.0,
-    "avg_price": 10197.0,
-    "observations": 95
+    "avg_price": 10186.0,
+    "observations": 96
    },
    {
     "travel_date": "2027-01-01",
     "min_price": 3456.0,
     "max_price": 9144.0,
-    "avg_price": 3832.0,
-    "observations": 96
+    "avg_price": 3887.0,
+    "observations": 97
    },
    {
     "travel_date": "2027-01-02",
     "min_price": 3456.0,
     "max_price": 4339.0,
-    "avg_price": 3740.0,
-    "observations": 93
+    "avg_price": 3747.0,
+    "observations": 94
    },
    {
     "travel_date": "2027-01-08",
     "min_price": 3456.0,
     "max_price": 14536.0,
-    "avg_price": 7708.0,
-    "observations": 93
+    "avg_price": 7674.0,
+    "observations": 94
    },
    {
     "travel_date": "2027-01-09",
     "min_price": 3606.0,
     "max_price": 11019.0,
-    "avg_price": 7576.0,
-    "observations": 94
+    "avg_price": 7545.0,
+    "observations": 95
    },
    {
     "travel_date": "2027-01-15",
     "min_price": 3456.0,
     "max_price": 11019.0,
-    "avg_price": 4138.0,
-    "observations": 95
+    "avg_price": 4143.0,
+    "observations": 96
    },
    {
     "travel_date": "2027-01-16",
     "min_price": 3556.0,
     "max_price": 14536.0,
-    "avg_price": 8357.0,
-    "observations": 101
+    "avg_price": 8383.0,
+    "observations": 102
    },
    {
     "travel_date": "2027-01-22",
     "min_price": 3456.0,
     "max_price": 4564.0,
-    "avg_price": 3730.0,
-    "observations": 101
+    "avg_price": 3736.0,
+    "observations": 102
    },
    {
     "travel_date": "2027-01-23",
     "min_price": 3456.0,
-    "max_price": 3706.0,
-    "avg_price": 3590.0,
-    "observations": 92
+    "max_price": 4339.0,
+    "avg_price": 3598.0,
+    "observations": 93
    },
    {
     "travel_date": "2027-01-29",
     "min_price": 3456.0,
     "max_price": 3706.0,
-    "avg_price": 3598.0,
-    "observations": 99
+    "avg_price": 3599.0,
+    "observations": 100
    },
    {
     "travel_date": "2027-01-30",
     "min_price": 3456.0,
     "max_price": 3706.0,
-    "avg_price": 3597.0,
-    "observations": 99
+    "avg_price": 3598.0,
+    "observations": 100
    },
    {
     "travel_date": "2027-02-05",
     "min_price": 3456.0,
     "max_price": 11019.0,
-    "avg_price": 4780.0,
-    "observations": 97
+    "avg_price": 4769.0,
+    "observations": 98
    },
    {
     "travel_date": "2027-02-06",
     "min_price": 3456.0,
     "max_price": 3706.0,
-    "avg_price": 3599.0,
-    "observations": 99
+    "avg_price": 3601.0,
+    "observations": 100
    },
    {
     "travel_date": "2027-02-12",
     "min_price": 3556.0,
     "max_price": 11169.0,
-    "avg_price": 5478.0,
-    "observations": 98
+    "avg_price": 5469.0,
+    "observations": 99
    },
    {
     "travel_date": "2027-02-13",
     "min_price": 3456.0,
     "max_price": 14536.0,
-    "avg_price": 3708.0,
-    "observations": 98
+    "avg_price": 3818.0,
+    "observations": 99
    },
    {
     "travel_date": "2027-02-19",
     "min_price": 3506.0,
     "max_price": 11019.0,
-    "avg_price": 4749.0,
-    "observations": 102
+    "avg_price": 4739.0,
+    "observations": 103
    },
    {
     "travel_date": "2027-02-20",
     "min_price": 3456.0,
     "max_price": 11019.0,
-    "avg_price": 4658.0,
-    "observations": 98
+    "avg_price": 4648.0,
+    "observations": 99
    },
    {
     "travel_date": "2027-02-26",
     "min_price": 3506.0,
     "max_price": 8429.0,
-    "avg_price": 5052.0,
-    "observations": 79
+    "avg_price": 5035.0,
+    "observations": 80
    },
    {
     "travel_date": "2027-02-27",
@@ -6618,15 +6625,15 @@
     "travel_date": "2027-03-05",
     "min_price": 4564.0,
     "max_price": 11169.0,
-    "avg_price": 8485.0,
-    "observations": 60
+    "avg_price": 8421.0,
+    "observations": 61
    },
    {
     "travel_date": "2027-03-06",
     "min_price": 3606.0,
     "max_price": 4564.0,
-    "avg_price": 4219.0,
-    "observations": 61
+    "avg_price": 4225.0,
+    "observations": 62
    },
    {
     "travel_date": "2027-03-12",
@@ -6639,15 +6646,15 @@
     "travel_date": "2027-03-13",
     "min_price": 11019.0,
     "max_price": 14536.0,
-    "avg_price": 13989.0,
-    "observations": 45
+    "avg_price": 13924.0,
+    "observations": 46
    },
    {
     "travel_date": "2027-03-19",
     "min_price": 3706.0,
     "max_price": 4564.0,
-    "avg_price": 4498.0,
-    "observations": 26
+    "avg_price": 4500.0,
+    "observations": 27
    },
    {
     "travel_date": "2027-03-20",
@@ -6682,14 +6689,14 @@
     "min_price": 4564.0,
     "max_price": 4564.0,
     "avg_price": 4564.0,
-    "observations": 6
+    "observations": 7
    },
    {
     "travel_date": "2027-04-09",
     "min_price": 14536.0,
     "max_price": 14536.0,
     "avg_price": 14536.0,
-    "observations": 2
+    "observations": 3
    }
   ]
  }
