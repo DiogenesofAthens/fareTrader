@@ -279,29 +279,33 @@ def test_price_history_recorded_past_booking_limit():
         travel_date=travel_date, price_usd=1000.0, source="google_flights",
     )
 
-    with (
-        patch.object(sc, "get_price", side_effect=fake_flight_factory),
-        patch.object(sc, "build_date_list", return_value=fake_dates),
-        patch.object(database, "init_db"),
-        patch.object(database, "start_scan_log", return_value=1),
-        patch.object(database, "finish_scan_log"),
-        patch.object(database, "get_bookings_approaching_deadline", return_value=[]),
-        patch.object(database, "insert_price", side_effect=lambda **kw: inserted_prices.append(kw["travel_date"])),
-        patch.object(database, "is_already_booked", return_value=False),
-        patch.object(ntfy, "price_trigger_found", side_effect=lambda **kw: trigger_notifications.append(kw["travel_date"])),
-        patch.object(ntfy, "booking_confirmed"),
-        patch.object(ntfy, "scan_summary"),
-        patch.object(bkr, "book_flight", side_effect=lambda **kw: (
-            booking_calls.append(kw["travel_date"]),
-            bkr.BookingResult(success=True, pnr="ABC123", cancel_by="2026-08-01", dry_run=True),
-        )[-1]),
-        patch.object(database, "insert_booking"),
-    ):
-        agent.run_scan()
-
-    cfg.ROUTES = original_routes
-    cfg.MAX_NEW_BOOKINGS_PER_ROUTE_PER_SCAN = original_limit
-    cfg.DELTA_USERNAME, cfg.DELTA_PASSWORD = original_creds
+    # Restore config even on failure, or the tests after this one see the fake route.
+    try:
+        with (
+            patch.object(sc, "get_price", side_effect=fake_flight_factory),
+            patch.object(sc, "build_date_list", return_value=fake_dates),
+            patch.object(database, "init_db"),
+            patch.object(database, "start_scan_log", return_value=1),
+            patch.object(database, "finish_scan_log"),
+            patch.object(database, "get_bookings_approaching_deadline", return_value=[]),
+            # Without this the scan reads bookings.db, which a fresh checkout doesn't have.
+            patch.object(database, "get_hours_since_last_price", return_value=None),
+            patch.object(database, "insert_price", side_effect=lambda **kw: inserted_prices.append(kw["travel_date"])),
+            patch.object(database, "is_already_booked", return_value=False),
+            patch.object(ntfy, "price_trigger_found", side_effect=lambda **kw: trigger_notifications.append(kw["travel_date"])),
+            patch.object(ntfy, "booking_confirmed"),
+            patch.object(ntfy, "scan_summary"),
+            patch.object(bkr, "book_flight", side_effect=lambda **kw: (
+                booking_calls.append(kw["travel_date"]),
+                bkr.BookingResult(success=True, pnr="ABC123", cancel_by="2026-08-01", dry_run=True),
+            )[-1]),
+            patch.object(database, "insert_booking"),
+        ):
+            agent.run_scan()
+    finally:
+        cfg.ROUTES = original_routes
+        cfg.MAX_NEW_BOOKINGS_PER_ROUTE_PER_SCAN = original_limit
+        cfg.DELTA_USERNAME, cfg.DELTA_PASSWORD = original_creds
 
     # Both dates should have prices recorded
     assert fake_dates[0] in inserted_prices, "First date price not recorded"
