@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project does
 
-fareTrader is a Python agent that monitors Delta Air Lines first-class and Delta One fares across configured routes and date windows. When a fare hits or drops below a configured price threshold, the agent automatically books it using the user's Delta eCredits.
+fareTrader is a Python agent that monitors Delta One (business class) fares across configured routes and date windows. When a fare hits or drops below a configured price threshold, the agent automatically books it using the user's Delta eCredits.
 
 **The free-options strategy:** Delta allows free cancellation before departure. Every booked seat is a zero-cost option on a premium seat — the agent holds inventory and the user cancels anything they decide not to fly. Net cost is $0 unless you actually travel.
 
