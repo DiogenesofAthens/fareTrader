@@ -50,8 +50,8 @@ agent.py     — Orchestrator + scheduler + CLI. Ties everything together.
 **Core scan loop** (`agent.run_scan()`): for each `Route × date`, the agent:
 1. Calls `scanner.get_price()` → records result to `db.insert_price()`
 2. If price ≤ `route.max_price`, fires `notify.price_trigger_found()`
-3. If `route.auto_book` is True and the slot isn't already held, calls `booker.book_flight()`
-4. On success, calls `db.insert_booking()` + `notify.booking_confirmed()`
+3. If `route.auto_book` is True, the slot isn't already held and the per-route limit isn't hit, calls `booker.book_flight()`. If `DELTA_USERNAME`/`DELTA_PASSWORD` aren't set (as in the CI demo scan), it logs "Would auto-book … (no Delta credentials configured)" at INFO instead and skips the booker; the price and trigger are still recorded and neither `error_count` nor `booking_count` changes.
+4. On success, calls `db.insert_booking()` + `notify.booking_confirmed()`. A failed booking attempt (with credentials set) counts as an error.
 
 After all routes, `agent._check_cancel_deadlines()` fires `notify.cancel_deadline_warning()` for any held booking within 7 days of its cancellation deadline.
 
@@ -59,11 +59,13 @@ After all routes, `agent._check_cancel_deadlines()` fires `notify.cancel_deadlin
 
 **Booking flow** (`booker._run_booking_flow()`): 10 steps — login → search (with passenger count if `seats > 1`) → cabin filter → select first result → skip seat selection → skip passenger info → apply eCredits → **check remaining eCredit balance ≥ `MIN_ECREDIT_BUFFER_USD`** → purchase → capture PNR. `DRY_RUN=True` stops before the purchase click and returns a fake PNR.
 
-**Price scraping** (`scanner.get_price()`): Google Flights first (extracts prices from `AF_initDataCallback` JSON blobs, valid range `$500–$20,000`; regex fallback `$500–$20,000`), then Kayak fallback (data-price attributes → JSON blobs → regex, valid range `$500–$25,000`). Applies `REQUEST_DELAY_SECONDS = 3.0` after every request.
+**Price scraping** (`scanner.get_price()`): Google Flights first, then Kayak as a fallback. Google's URL is a `tfs` protobuf carrying the cabin (seat field 9) and a Delta-only airline filter (leg field 6 = `DL`). The parser reads only the per-itinerary `aria-label`s ("From 9334 US dollars. Nonstop flight with Delta. …") and keeps Delta-marketed, Delta-operated, single-cabin itineraries between the cabin floor (`_min_plausible`) and `$20,000`. Kayak counts only `data-price` attributes (`$25,000` cap); its HTML is client-rendered, so it rarely returns anything. Unattributable numbers (JSON blobs, `$` amounts) are never used: in Aug–Oct 2026 they recorded other airlines' and mixed-cabin fares and tripped the quarantine on nearly every scan. Applies `REQUEST_DELAY_SECONDS = 3.0` after every request.
 
-**Dates scanned:** Only Fridays and Saturdays within each window in `config.DATE_WINDOWS`. The default is a `RollingDateWindow` from 14 to 126 days after the scan date (about 33 dates per route), so it never expires; fixed `DateWindow`s still work. Keep scans at or under ~144 lookups, the largest size proven in CI against the 30-minute timeout.
+**Dates scanned:** Only Fridays and Saturdays within each window in `config.DATE_WINDOWS`. The default is a `RollingDateWindow(SCAN_HORIZON_START_DAYS=14, SCAN_HORIZON_END_DAYS=126)`, i.e. 2 to 18 weeks after the scan date: about 33 dates per route, ~130 lookups per scan. It is recomputed on every read of `.start`/`.end`, so it never expires (the old fixed Jun–Oct 2026 window left nothing to scan after Oct 31). A fixed `DateWindow("YYYY-MM-DD", "YYYY-MM-DD")` still works alongside it. Don't widen the horizon past ~144 lookups per scan, the largest size proven in CI against the 30-minute job timeout; `test_scan_size_within_ci_budget` enforces this.
 
-**Routes:** Tokyo is Haneda (`ATL→HND`). Delta left Narita in 2020, and a route to an airport Delta doesn't operate never prices.
+**Routes:** ATL→CDG, ATL→HND, ATL→LHR (alert only), JFK→MXP, all Delta One. Tokyo is Haneda: Delta moved all its Tokyo flights from Narita to Haneda in 2020, and ATL→NRT only ever returned Korean Air-operated connections, which the scanner rejects. A route to an airport Delta doesn't operate will never price. The snapshot export leaves out rows for routes no longer in `config.ROUTES`; they stay in the database.
+
+**Thresholds (`max_price`)** were recalibrated on Oct 20, 2026 to sit just under each route's cheap winter fare bucket: CDG $4,500, HND $5,600, LHR $3,900, MXP $3,500. On that day's scan, the old summer thresholds triggered 57 of 128 dates and these trigger 16 (12.5%). Winter Delta One fares come in cheap buckets well below the median (e.g. MXP median $8,379, bucket $3,456), so "x% below median" doesn't work. Set thresholds under the buckets you'd actually buy. Recalibrate when the season changes, and keep the scan-wide trigger rate well below `QUARANTINE_TRIGGER_RATE` (0.9).
 
 ## Environment variables
 
@@ -90,7 +92,7 @@ export SCREENSHOT_DIR="."            # where error_*.png files land
 delta.com and Google Flights change their HTML periodically. Broken selectors are almost always the cause when bookings or price lookups start failing.
 
 - **Booking selectors:** All live in the `_Sel` class in `booker.py` (~line 40). Every form field, button, and confirmation element is a class attribute there.
-- **Price scraping selectors:** `_scrape_google_flights()` and `_scrape_kayak()` in `scanner.py`. The regex `_GF_JSON_PATTERN` and the Kayak CSS selectors are the first things to check.
+- **Price scraping selectors:** `_scrape_google_flights()` and `_scrape_kayak()` in `scanner.py`. The `_GF_*_PATTERN` label regexes and the Kayak `data-price` lookup are the first things to check. A route that suddenly returns no price usually means Google changed the label wording, which is safer than the old failure mode of recording a wrong fare.
 - **Error screenshots** are saved to `SCREENSHOT_DIR` (default: project root) as `error_<label>_<timestamp>.png` on any Playwright failure. Always check these first.
 
 ### Debugging workflow
