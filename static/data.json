@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-28T16:41:04.842845+00:00",
+ "generated_at": "2026-12-29T02:02:22.745336+00:00",
  "stats": {
   "routes_monitored": 4,
   "held_bookings": 0,
   "total_price_points": 14022,
   "total_triggers": 27846,
-  "total_scans": 535,
+  "total_scans": 536,
   "last_scan": {
-   "started_at": "2026-12-28T16:27:18.366697",
+   "started_at": "2026-12-29T01:47:59.180654",
    "routes_checked": 4,
    "dates_checked": 128,
-   "trigger_count": 2,
+   "trigger_count": 0,
    "booking_count": 0,
    "error_count": 0,
    "dry_run": 1
@@ -57,8 +57,8 @@
   ],
   "date_windows": [
    {
-    "start": "2027-01-11",
-    "end": "2027-05-03"
+    "start": "2027-01-12",
+    "end": "2027-05-04"
    }
   ],
   "dry_run": true,
@@ -5070,6 +5070,17 @@
  ],
  "scan_log": [
   {
+   "id": 588,
+   "started_at": "2026-12-29T01:47:59.180654",
+   "finished_at": "2026-12-29T02:02:22.742983",
+   "routes_checked": 4,
+   "dates_checked": 128,
+   "trigger_count": 0,
+   "booking_count": 0,
+   "error_count": 0,
+   "dry_run": 1
+  },
+  {
    "id": 587,
    "started_at": "2026-12-28T16:27:18.366697",
    "finished_at": "2026-12-28T16:41:04.840637",
@@ -5381,17 +5392,6 @@
    "id": 559,
    "started_at": "2026-12-19T11:55:36.116599",
    "finished_at": "2026-12-19T12:10:05.404759",
-   "routes_checked": 4,
-   "dates_checked": 132,
-   "trigger_count": 0,
-   "booking_count": 0,
-   "error_count": 0,
-   "dry_run": 1
-  },
-  {
-   "id": 558,
-   "started_at": "2026-12-19T05:00:30.858299",
-   "finished_at": "2026-12-19T05:14:36.895401",
    "routes_checked": 4,
    "dates_checked": 132,
    "trigger_count": 0,
